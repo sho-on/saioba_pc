@@ -7,7 +7,7 @@ export default function TicketLink() {
     if (typeof window !== "undefined" && (window as any).gtag) {
       (window as any).gtag("event", "ticket_click", {
         event_category: "conversion",
-        event_label: "CoRich予約リンク",
+        event_label: "FANY予約リンク",
       });
     }
   };
@@ -15,7 +15,7 @@ export default function TicketLink() {
   return (
     <div className="text-center">
       <Link
-        href="https://ticket.corich.jp/apply/456782/"
+        href="https://ticket.fany.lol/limited/reception/76754"
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}

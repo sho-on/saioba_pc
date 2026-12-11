@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata = {
   title: "MEMBER | 劇団さいおうば公式サイト",
@@ -26,6 +27,7 @@ const members = [
     hometown: "神奈川県",
     hobbies: "ゲーム・ポケモン・旅行・動物を見ること",
     image: "/img/member_6.JPG",
+    activities: [{ label: "ポッドキャスト「ほらふきさいおうば」パーソナリティ", href: "/podcast" }],
     twitter: "https://x.com/chel_ray_na?s=21&t=dOkXqmpEQYxxwnZagVZrmw",
     instagram: "https://www.instagram.com/che_llie_1202?igsh=NHV6c2lkeXh2MWZp&utm_source=qr",
     description: "明治大学国際日本学部を卒業。同大学の演劇サークル「活劇工房」にて、寺腰・三浦らと出会う。大学より演劇を始め、役者および照明として活動。劇団さいおうばには旗揚げ公演『超人の友人』より参加し、以降も役者・スタッフの両面から作品づくりに関わる。大学三年時にはアメリカで半年間のインターンシップを経験。英語でのコミュニケーションに熟達する。家系を辿ると、とある著名なカウボーイに行き着くという。劇団以外の参加作品: 活劇工房2024年度新歓公演『聴診器』石川剛雄役・長男(幼少期)役・照明(2024年)活劇工房7月企画公演『いてふの精虫』照明(2025年)名前のない役者達Aチーム寺腰『酒とラモダとハジキと漫画』ナガシノ役(2025年)名前のない役者達Bチーム芝原『スモール・イマジナリーフェスティバル』シズカ役・スニージー役・コロス②役(2025年)活劇工房2025年度卒業公演『掘るべき穴と投げた玉』クマサカ役・照明(2026年)テアトルオードブル：un『花を運ぶ人』ベアトリス役（2026年）",
@@ -38,6 +40,7 @@ const members = [
     hometown: "東京都",
     hobbies: "博物館巡り・ドライブ・化石採集",
     image: "/img/member_7.jpg",
+    activities: [{ label: "「劇団さいおうばの歴史コント」演者", href: "https://www.youtube.com/@gekidansaiouba/shorts" }],
     twitter: "https://x.com/asuma_koba84act",
     instagram: "https://www.instagram.com/asuma_kobayashi?igsh=MWh4Zmo2YjZvZDBsMw==",
     description: "明治大学文学部を卒業。古生物学者になるという幼少期からの夢を諸事情で諦め、別の夢を追うべく演劇サークルである劇団活劇工房で役者を始める。劇団さいおうば 関西演劇祭2024出場作品『変人、苦心、献身。』にてマックス・ブロート役を演じ、史上最年少でベストアクター賞を受賞。幼少期にピアノを習った経験を活かし、いくつかの公演で劇中曲の作曲も行った。また、舞台活動と並行し、声優としても活動するべく、模索を続けている。劇団以外の参加作品: 劇団maKuaKi第3回 夢幻舞台継燈公演『オグレス・エクス・マキナ・スパイラル・スパイラル』中原義文役(2023年)築地小劇場開場100周年記念リーディング公演『海戦』第5の水兵役(2024年)幾何学おばけ企画公演『メア』少年役(2024年)シアターキューブリック ver.38『サンタクロース・ドットコム!』ロゼ、ビッグボス役(2025年)",
@@ -86,6 +89,7 @@ const members = [
     hometown: "東京都",
     hobbies: "ゲーム・漫画鑑賞",
     image: "/img/member_4.jpg",
+    activities: [{ label: "ポッドキャスト「ほらふきさいおうば」パーソナリティ", href: "/podcast" }],
     twitter: "https://x.com/nayuta985687545?s=21&t=KoSH_qJqfW9qy3GFVsiPJg",
     instagram: "https://www.instagram.com/3ura10_60?igsh=MTdsYmd6dzNtdXV5Ng==",
     description: "劇団さいおうば主宰。幼少期には落語を習うなど、演劇に関心を示す。高校進級の際、女子が多いと期待して演劇部に入部。同期に女子は0人だったものの、演劇の楽しさに気づき、大学入学後は同大学の演劇サークルである演劇研究部、活劇工房に入部し、明治大学シェイクスピアプロジェクトにも参加。活劇工房での活動中、寺腰と意気投合し劇団さいおうばを旗揚げする。劇団以外の参加作品: Ala'aum企画公演『ナイス・コントロール』二瀬コウイチ役、活劇工房2023年度新歓公演『第七夜』永島辰五郎役、明治大学シェイクスピアプロジェクト第20回公演『ハムレット』劇中王役、明治大学シェイクスピアプロジェクト『ロメオ・エンド・ジュリエット』カプレット役、劇団カナリ第5回公演『【intersection】；交錯点』畠山匠役（2024年）、：Aqua mode planning：■The 50th plan 創設20周年記念公演「AMP THE PAVILION:005」『神様と友達』中島たけし役（2026年）",
@@ -98,6 +102,7 @@ const members = [
     hometown: "東京都",
     hobbies: "観劇・読書・ゲーム・散歩",
     image: "/img/member_8.png",
+    activities: [{ label: "「劇団さいおうばの歴史コント」演者", href: "https://www.youtube.com/@gekidansaiouba/shorts" }],
     twitter: "https://x.com/motoyama_yuya?s=21",
     instagram: "",
     description: "明治大学在学時、友達に連れて行かれた先輩の芝居を観て興味を持ち、演劇を始める。以降、学内サークルや外部団体にて活動中。出演した遅咲会第２２回公演『舞台浸水』（'25）が、カンゲキ大賞2025最終選考ノミネート。劇団以外の参加作品:劇団イン・ノートみんな卒業するしアースタでお祭り騒ぎでもしましょう公演『願わくは、花の下（もと）にて2022』獺祭チーム　カメ役（2022年）Ala'aum企画『ナイス・コントロール』主宰・演出・若咲マサト役（2023年）：Aqua mode planning：■The 46th plan　AMP THE PAVILION:004.5『サリーの実験室』【ユウレイクラゲ】だいすけ役（2023年）亀山組企画『だって4月生まれだもん』短編一本、脚本。配役、多数。(2024年)アジアン・モンスターズ旗揚げ公演『ホワイト・シャウト・ヒップホップ』赤魂役（2024年）実験劇場2月企画公演『試演』出演・構成（2025年）実験劇場八月企画『サカシマ』日野太一役（2025年）桜彩朗読劇2nd『落花法則』ナツメ役（2025年）遅咲会第２２回公演『舞台浸水』（2025年）こみちの旅企画『Under The Mushroom Shade』ロン・ハート役（2026年）劇団薄明第２回公演『赤鬼』とんび役（2026年）アジアン・モンスターズ『ホワイト・シャウト・ヒップホップ』白蟻役（2026年）",
@@ -145,6 +150,21 @@ export default function Member() {
                 )}
               </div>
               <p className="text-base sm:text-lg md:text-xl mb-3 sm:mb-4 text-primary font-semibold font-body-ja">{member.role}</p>
+              {member.activities && (
+                <div className="mb-3 sm:mb-4 border-l-4 border-sky-500 bg-sky-50 px-4 py-3 rounded-r-lg">
+                  <p className="text-xs sm:text-sm font-bold text-gray-600 mb-1 font-body-ja">出演中のコンテンツ</p>
+                  {member.activities.map((activity) => (
+                    <Link
+                      key={activity.href}
+                      href={activity.href}
+                      {...(activity.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                      className="block text-sm sm:text-base md:text-lg font-semibold text-sky-700 hover:underline font-body-ja"
+                    >
+                      {activity.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
               <div className="h-2 sm:h-4"></div>
               <p className="text-sm sm:text-base md:text-lg mb-2 text-gray-700 font-body-ja">
                 <span className="font-bold">生年月日: </span>{member.birthdate}
