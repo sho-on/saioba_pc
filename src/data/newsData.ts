@@ -193,4 +193,13 @@ export const newsData: NewsData[] = [
     link: "https://www.youtube.com/@gekidansaiouba",
     linkText: "YouTubeチャンネルへ",
   },
+  {
+    id: 23,
+    date: "2026/11/27",
+    title: "劇団さいおうば、大阪演劇祭2027出場決定！",
+    content: "劇団さいおうばは来年1月、大阪市HEP HALLにて開催される「大阪演劇祭2027」に参加させていただく運びとなりました。",
+    images: ["/img/news_23.webp"],
+    link: "https://osaka-engekisai.com/",
+    linkText: "くわしくはこちらから",
+  },
 ];

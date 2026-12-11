@@ -16,18 +16,43 @@ export default function Home() {
       </div>
       <div className="h-2 sm:h-4 md:h-6 lg:h-8"></div>
 
-      {/* NextStage Section - Coming Soon */}
+      {/* NextStage Section */}
       <div className="history_link">
         <div className="bg-white py-6 sm:py-8 px-4 sm:px-6 rounded-lg mx-2 sm:mx-4 md:mx-auto max-w-4xl">
           <div className="text-center">
             <p className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-gray-800 font-heading-en">NEXTSTAGE</p>
 
+            <div className="h-4 sm:h-6"></div>
+            <div className="max-w-2xl mx-auto">
+              <Image
+                src="/img/thumbnail_14.webp"
+                alt="劇団さいおうば 大阪演劇祭2027参加作品『シャーロックがいらない』"
+                width={800}
+                height={450}
+                className="w-full h-auto rounded-lg shadow-md mb-4 sm:mb-6"
+              />
+            </div>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-3 sm:mb-4 font-body-ja">
-              COMING SOON...
+              劇団さいおうば<br />大阪演劇祭2027参加作品<br />『シャーロックがいらない』
             </h2>
-
-
-
+            <div className="text-base sm:text-lg text-gray-700 font-body-ja">
+              <p className="font-semibold text-center mb-3">＠HEP HALL</p>
+              <div className="grid grid-cols-2 gap-x-6 text-left w-fit mx-auto">
+                <span>1月23日(土)</span>
+                <span>14:30</span>
+                <span>1月26日(火)</span>
+                <span>15:00</span>
+                <span>1月29日(金)</span>
+                <span>18:30</span>
+              </div>
+            </div>
+            <div className="h-4 sm:h-6"></div>
+            <Link
+              href="/nextstage"
+              className="block text-center bg-sky-500 text-white py-2 sm:py-3 px-4 sm:px-6 rounded-md hover:bg-opacity-80 transition no-underline text-sm sm:text-base md:text-lg max-w-xs mx-auto font-body-ja"
+            >
+              詳しくはこちら
+            </Link>
           </div>
         </div>
       </div>
