@@ -119,7 +119,7 @@ export default function Member() {
         <div key={index} className="bg-white p-4 sm:p-6 md:p-8 rounded-lg max-w-6xl mx-auto mb-6 sm:mb-8 shadow-lg">
           <div className="h-2 sm:h-4"></div>
           <div className="flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-8">
-            <div className="md:w-1/3 flex justify-center md:justify-start">
+            <div className="md:w-1/3 flex items-start justify-center md:justify-start">
               <Image
                 src={member.image}
                 alt={member.name}
