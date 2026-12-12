@@ -3,8 +3,10 @@ import Image from "next/image";
 import Slideshow from "@/components/Slideshow";
 import PodcastNotification from "@/components/PodcastNotification";
 import { newsData } from "@/data/newsData";
+import { getLatestPodcast } from "@/lib/latestPodcast";
 
-export default function Home() {
+export default async function Home() {
+  const { lastUpdate } = await getLatestPodcast();
   // IDが大きい順に3つ取得
   const latestNews = [...newsData]
     .sort((a, b) => b.id - a.id)
@@ -94,7 +96,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <PodcastNotification />
+      <PodcastNotification lastUpdate={lastUpdate} />
     </>
   );
 }

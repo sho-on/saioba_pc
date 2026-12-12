@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { podcastData } from "@/data/podcastData";
 
 const STORAGE_KEY = "podcast_last_seen";
 
-export default function PodcastNotification() {
+export default function PodcastNotification({ lastUpdate }: { lastUpdate: string }) {
   const [hasNewEpisode, setHasNewEpisode] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -16,7 +15,7 @@ export default function PodcastNotification() {
 
     // localStorageから最終閲覧日時を取得
     const lastSeen = localStorage.getItem(STORAGE_KEY);
-    const lastUpdate = new Date(podcastData.lastUpdate).getTime();
+    const lastUpdateTime = new Date(lastUpdate).getTime();
 
     if (!lastSeen) {
       // 初回訪問時は通知表示
@@ -24,9 +23,9 @@ export default function PodcastNotification() {
     } else {
       // 最終閲覧日時より新しい更新があるか確認（リセット機能）
       const lastSeenTime = new Date(lastSeen).getTime();
-      setHasNewEpisode(lastUpdate > lastSeenTime);
+      setHasNewEpisode(lastUpdateTime > lastSeenTime);
     }
-  }, []);
+  }, [lastUpdate]);
 
   const handleClick = () => {
     // アイコンクリック時に既読化（波動を消す）
