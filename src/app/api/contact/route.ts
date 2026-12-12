@@ -33,8 +33,9 @@ export async function POST(request: NextRequest) {
     }
 
     // 環境変数の確認
-    console.log("EMAIL_USER:", process.env.EMAIL_USER);
-    console.log("EMAIL_PASS exists:", !!process.env.EMAIL_PASS);
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+      throw new Error("EMAIL_USER または EMAIL_PASS が設定されていません");
+    }
 
     // Nodemailerトランスポーターの設定
     const transporter = nodemailer.createTransport({
@@ -112,7 +113,7 @@ Email: saiouba.info@gmail.com
     });
     console.log("自動返信メール送信成功");
 
-    console.log("お問い合わせメール送信完了:", name, email);
+    console.log("お問い合わせメール送信完了");
 
     return NextResponse.json(
       { message: "お問い合わせを受け付けました" },
