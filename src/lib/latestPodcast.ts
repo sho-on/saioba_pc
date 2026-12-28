@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { podcastFallbackUpdate, podcastShowLinks, type PodcastLinks } from "../data/podcastData";
 
 interface Episode {
@@ -18,15 +19,28 @@ const YOUTUBE_FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id=PLW6l
 const APPLE_LOOKUP = "https://itunes.apple.com/lookup?id=6805816464&country=jp&entity=podcastEpisode&limit=5";
 const SPOTIFY_EMBED = "https://open.spotify.com/embed/show/7aT9dB4AkeZsbMVdj6raAd";
 
+// 配信先が一時的に落ちている（5xx・タイムアウト）ときに、少し待って取り直す回数
+const RETRIES = 1;
+
 async function request(url: string): Promise<Response> {
-  const response = await fetch(url, {
-    next: { revalidate: REVALIDATE_SECONDS },
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!response.ok) {
-    throw new Error(`${url}: HTTP ${response.status}`);
+  for (let attempt = 0; ; attempt++) {
+    let response: Response | null = null;
+    try {
+      // キャッシュは下の unstable_cache に任せるため、ここでは毎回取りに行く
+      response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    } catch (error) {
+      // 通信エラー・タイムアウトは取り直す
+      if (attempt >= RETRIES) throw error;
+    }
+    if (response?.ok) {
+      return response;
+    }
+    // 4xx は取り直しても変わらないのですぐ諦める。5xx は取り直す
+    if (response && (response.status < 500 || attempt >= RETRIES)) {
+      throw new Error(`${url}: HTTP ${response.status}`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1000));
   }
-  return response;
 }
 
 function newest(episodes: Episode[]): Episode {
@@ -73,6 +87,17 @@ async function fetchSpotify(): Promise<Episode> {
   ]);
 }
 
+// 取得できた最新回を保存しておき、30分ごとに取り直す。
+// 取り直しに失敗したときは、Next.jsが前回取得できた最新回をそのまま使い続ける
+// （エラーは捨てられ、保存済みの値が返る）。一度も取得できていないときだけエラーになる。
+function keepLastGood(name: string, url: string, fetcher: () => Promise<Episode>): () => Promise<Episode> {
+  return unstable_cache(fetcher, ["latest-podcast", name, url], { revalidate: REVALIDATE_SECONDS });
+}
+
+const cachedYouTube = keepLastGood("youtube", YOUTUBE_FEED, fetchYouTube);
+const cachedApple = keepLastGood("apple", APPLE_LOOKUP, fetchApple);
+const cachedSpotify = keepLastGood("spotify", SPOTIFY_EMBED, fetchSpotify);
+
 async function orNull(name: string, episode: Promise<Episode>): Promise<Episode | null> {
   try {
     return await episode;
@@ -84,9 +109,9 @@ async function orNull(name: string, episode: Promise<Episode>): Promise<Episode 
 
 export async function getLatestPodcast(): Promise<LatestPodcast> {
   const [youtube, apple, spotify] = await Promise.all([
-    orNull("YouTube", fetchYouTube()),
-    orNull("Apple Podcast", fetchApple()),
-    orNull("Spotify", fetchSpotify()),
+    orNull("YouTube", cachedYouTube()),
+    orNull("Apple Podcast", cachedApple()),
+    orNull("Spotify", cachedSpotify()),
   ]);
 
   const times = [youtube, apple, spotify].flatMap((e) => (e ? [Date.parse(e.publishedAt)] : []));
